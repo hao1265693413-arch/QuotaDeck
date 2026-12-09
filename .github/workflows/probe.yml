@@ -1,0 +1,21 @@
+name: probe-linux-swift
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: install deps
+        run: sudo apt-get update && sudo apt-get install -y curl git xz-utils clang lld
+      - name: download swift
+        run: |
+          curl -L --fail -o /tmp/swift.tar.gz https://download.swift.org/swift-5.8.1-release/ubuntu2204/swift-5.8.1-RELEASE/swift-5.8.1-RELEASE-ubuntu22.04.tar.gz
+          mkdir -p /opt/swift && tar -xzf /tmp/swift.tar.gz -C /opt/swift --strip-components=1
+      - name: clone sdk
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git /opt/sdks
+          cd /opt/sdks && git sparse-checkout set iPhoneOS16.5.sdk
+      - name: compile probe
+        run: |
+          printf 'import Foundation\npublic func probe() -> Int { 1 }\n' > /tmp/t.swift
+          /opt/swift/usr/bin/swiftc -target arm64-apple-ios16.0 -sdk /opt/sdks/iPhoneOS16.5.sdk -emit-object /tmp/t.swift -o /tmp/t.o -module-name Probe
+          file /tmp/t.o
