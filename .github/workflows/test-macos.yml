@@ -1,0 +1,11 @@
+name: macos-test
+on: workflow_dispatch
+jobs:
+  m14:
+    runs-on: macos-14
+    steps:
+      - run: sw_vers
+  m13:
+    runs-on: macos-13
+    steps:
+      - run: sw_vers
