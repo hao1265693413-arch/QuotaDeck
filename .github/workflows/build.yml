@@ -36,22 +36,18 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build | tee build.log | tail -40
 
-      - name: Ad-hoc sign with entitlements (App Group)
+      - name: Sign with ldid (TrollStore style, entitlements embedded)
         run: |
+          brew install ldid
           APP="build/Build/Products/Release-iphoneos/QuotaDeck.app"
-          codesign --force --sign - --timestamp=none \
-            --entitlements Widget/QuotaWidget.entitlements \
-            "$APP/PlugIns/QuotaWidgetExtension.appex/QuotaWidgetExtension"
-          codesign --force --sign - --timestamp=none \
-            --entitlements Widget/QuotaWidget.entitlements \
-            "$APP/PlugIns/QuotaWidgetExtension.appex"
-          codesign --force --sign - --timestamp=none \
-            --entitlements App/QuotaDeck.entitlements \
-            "$APP/QuotaDeck"
-          codesign --force --sign - --timestamp=none \
-            --entitlements App/QuotaDeck.entitlements \
-            "$APP"
-          codesign -d --entitlements :- "$APP" || true
+          rm -rf "$APP/_CodeSignature" "$APP/PlugIns/QuotaWidgetExtension.appex/_CodeSignature"
+          ldid -S"Widget/QuotaWidget.entitlements" "$APP/PlugIns/QuotaWidgetExtension.appex/QuotaWidgetExtension"
+          ldid -S"App/QuotaDeck.entitlements" "$APP/QuotaDeck"
+          echo "--- app entitlements ---"
+          ldid -e "$APP/QuotaDeck"
+          echo "--- widget entitlements ---"
+          ldid -e "$APP/PlugIns/QuotaWidgetExtension.appex/QuotaWidgetExtension"
+          ls -la "$APP/PlugIns/QuotaWidgetExtension.appex"
 
       - name: Package TrollStore IPA
         run: |

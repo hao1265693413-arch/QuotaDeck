@@ -8,5 +8,9 @@
     </array>
     <key>com.apple.private.security.container-required</key>
     <string>com.ahao.quotadeck.widget</string>
+    <key>application-identifier</key>
+    <string>TROLLTROLL.*</string>
+    <key>com.apple.developer.team-identifier</key>
+    <string>TROLLTROLL</string>
 </dict>
 </plist>
