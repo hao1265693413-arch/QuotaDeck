@@ -16,7 +16,7 @@
 
 ## 注意
 
-- 工作流使用 `macos-14` 的 Xcode 构建，输出未签名 IPA；TrollStore 会在安装时自行签名。
+- 工作流使用 `macos-15` 的 Xcode 构建，输出已 ad-hoc 签名并带 App Group entitlements 的 IPA；TrollStore 可直接安装。
 - App Group 为 `group.com.ahao.quotadeck`。如果 TrollStore 环境不授予 App Group，主 App 会提示"共享 App Group 不可用"。这是数据共享的硬限制：iOS 小组件与主 App 只能通过 App Group 共享文件。
 - 如果构建成功但安装后小组件读不到数据，请把 App 首次启动时的提示发我，我再做无 App Group 的兜底版本。
 
