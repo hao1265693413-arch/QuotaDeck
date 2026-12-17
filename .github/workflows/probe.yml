@@ -34,17 +34,11 @@ jobs:
           SDK=/opt/sdks/iPhoneOS16.5.sdk
           SWIFTC=/opt/swift/usr/bin/swiftc
           BASE="-target arm64-apple-ios16.0 -sdk $SDK -resource-dir $SDK/usr/lib/swift -emit-object -module-name Probe"
-          printf 'import Foundation\npublic func probe() -> Int { 1 }\n' > /tmp/t.swift
-          echo "=== CLANG_INC=$CLANG_INC ==="
-          ls -l "$CLANG_INC/stdarg.h" "$CLANG_INC/stdbool.h"; head -5 "$CLANG_INC/stdarg.h"
-          echo "=== clang -v via -Xcc ==="
-          $SWIFTC $BASE -Xcc -v -Xcc -I"$CLANG_INC" /tmp/t.swift -o /tmp/v.o 2>&1 | grep -iE 'search starts|include|starts here|error' | head -40
-          echo "=== variant B: builtin headers copied to SDK usr/local/include ==="
-          mkdir -p "$SDK/usr/local/include"
-          cp "$CLANG_INC"/*.h "$SDK/usr/local/include/" 2>/dev/null
-          ls "$SDK/usr/local/include" | head -5
-          $SWIFTC $BASE /tmp/t.swift -o /tmp/tB.o 2>&1 | tail -8
-          file /tmp/tB.o
-          echo "=== variant C: -isystem ==="
-          $SWIFTC $BASE -Xcc -isystem -Xcc "$CLANG_INC" /tmp/t.swift -o /tmp/tC.o 2>&1 | tail -5
-          file /tmp/tC.o
+          printf 'import Foundation\nimport WidgetKit\nimport SwiftUI\npublic func probe() -> Int { 1 }\n' > /tmp/t.swift
+          echo "=== copy compiler headers into SDK usr/include ==="
+          cp "$CLANG_INC/stdarg.h" "$CLANG_INC/stdbool.h" "$CLANG_INC/stdatomic.h" "$SDK/usr/include/"
+          ls -l "$SDK/usr/include/stdarg.h" "$SDK/usr/include/stdbool.h" "$SDK/usr/include/stdatomic.h"
+          timeout 600 $SWIFTC $BASE -Xcc -I"$CLANG_INC" /tmp/t.swift -o /tmp/t.o 2>&1 | tail -15
+          echo "exit=$?"
+          file /tmp/t.o
+          ls -l /tmp/t.o
