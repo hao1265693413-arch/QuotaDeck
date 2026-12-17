@@ -185,7 +185,7 @@ public enum QDStore {
                          profile.valuePath, profile.totalPath, profile.expirePath]
                 .joined(separator: "\u{1F}")
         default:
-            canonical = ["manual", profile.id]
+            canonical = ["manual", profile.id].joined(separator: "\u{1F}")
         }
         let digest = QDFingerprint.hex(canonical)
         return digest

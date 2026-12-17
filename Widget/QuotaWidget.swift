@@ -365,18 +365,38 @@ struct QDProvider: TimelineProvider {
 
 // MARK: - Widgets
 
-struct QDCardWidget: Widget {
-    let slot: Int
-
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "QD.slot\(slot + 1)",
-                            provider: QDProvider(slot: slot)) { entry in
-            QDCardView(profile: entry.profile(slot) ?? QDDefaults.profile(slot))
-        }
-        .configurationDisplayName("卡片 \(slot + 1)")
-        .description("可自定义标题、数据来源、单位与配色的额度卡片。")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+private func QDMakeCardConfiguration(slot: Int) -> some WidgetConfiguration {
+    StaticConfiguration(kind: "QD.slot\(slot + 1)",
+                        provider: QDProvider(slot: slot)) { entry in
+        QDCardView(profile: entry.profile(slot) ?? QDDefaults.profile(slot))
     }
+    .configurationDisplayName("卡片 \(slot + 1)")
+    .description("可自定义标题、数据来源、单位与配色的额度卡片。")
+    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+}
+
+struct QDCardWidget1: Widget {
+    var body: some WidgetConfiguration { QDMakeCardConfiguration(slot: 0) }
+}
+
+struct QDCardWidget2: Widget {
+    var body: some WidgetConfiguration { QDMakeCardConfiguration(slot: 1) }
+}
+
+struct QDCardWidget3: Widget {
+    var body: some WidgetConfiguration { QDMakeCardConfiguration(slot: 2) }
+}
+
+struct QDCardWidget4: Widget {
+    var body: some WidgetConfiguration { QDMakeCardConfiguration(slot: 3) }
+}
+
+struct QDCardWidget5: Widget {
+    var body: some WidgetConfiguration { QDMakeCardConfiguration(slot: 4) }
+}
+
+struct QDCardWidget6: Widget {
+    var body: some WidgetConfiguration { QDMakeCardConfiguration(slot: 5) }
 }
 
 struct QDDashboardWidget: Widget {
@@ -395,12 +415,12 @@ struct QDDashboardWidget: Widget {
 struct QDWidgetBundle: WidgetBundle {
     @WidgetBundleBuilder
     var body: some Widget {
-        QDCardWidget(slot: 0)
-        QDCardWidget(slot: 1)
-        QDCardWidget(slot: 2)
-        QDCardWidget(slot: 3)
-        QDCardWidget(slot: 4)
-        QDCardWidget(slot: 5)
+        QDCardWidget1()
+        QDCardWidget2()
+        QDCardWidget3()
+        QDCardWidget4()
+        QDCardWidget5()
+        QDCardWidget6()
         QDDashboardWidget()
     }
 }

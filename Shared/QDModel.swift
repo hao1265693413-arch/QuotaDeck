@@ -166,8 +166,8 @@ public enum QDDefaults {
         return QDProfile(
             id: id,
             title: baseTitle,
-            subtitle: isReserved ? "点开编辑数据来源" : "未设置",
             unit: index == 2 ? "元" : "GB",
+            subtitle: isReserved ? "点开编辑数据来源" : "未设置",
             refreshMinutes: index == 0 ? 30 : 60
         )
     }
